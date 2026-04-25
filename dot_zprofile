@@ -1,0 +1,8 @@
+#
+# ~/.bash_profile
+#
+
+[[ -f ~/.bashrc ]] && . ~/.bashrc
+
+# Created by `pipx` on 2025-01-29 09:54:34
+export PATH="$PATH:/home/m/.local/bin"
