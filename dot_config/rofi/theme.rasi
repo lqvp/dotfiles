@@ -1,0 +1,15 @@
+* {
+    /* メインカラー */
+    main-bg:            #fff0f5e6;  /* 薄いピンク（半透明） */
+    main-fg:            #8b5f65ff;  /* くすんだピンク */
+    main-br:            #ffb6c1ff;  /* ライトピンク */
+    main-ex:            #ff69b4ff;  /* ホットピンク（アクセント） */
+    
+    /* 選択時の色 */
+    select-bg:          #ffb6c1ff;  /* ライトピンク */
+    select-fg:          #ffffffff;  /* 白 */
+    
+    /* その他 */
+    separatorcolor:     #ffb6c180;  /* セパレーター（半透明のピンク） */
+    border-color:       #ffb6c1ff;  /* ボーダーカラー */
+}

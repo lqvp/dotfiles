@@ -1,0 +1,11 @@
+# Ignore runtime logs and crash artifacts
+# Keep these out of chezmoi diff/apply to avoid noisy, machine-specific churn.
+dot_config/**/btop.log
+dot_config/**/private_crash.log
+dot_config/**/*.log
+
+# Ignore runtime/private DBus artifact
+dot_config/fcitx/dbus/private_*
+
+# Ignore nested git metadata accidentally vendored into dotfiles
+dot_config/**/dot_git/**
