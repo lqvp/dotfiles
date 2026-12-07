@@ -38,6 +38,7 @@ for _p in \
   "$HOME/.cargo/bin" \
   "$HOME/.deno/bin" \
   "$GOPATH/bin" \
+  "$PNPM_HOME/bin" \
   "$PNPM_HOME" \
   "$HOME/.lmstudio/bin" \
   "$HOME/.mimocode/bin" \
