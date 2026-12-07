@@ -2,31 +2,31 @@
 
 Personal dotfiles for Arch Linux, managed with [chezmoi](https://www.chezmoi.io/) and styled around **Catppuccin Frappé**.
 
-## Setup
+## Setup (New Machine)
 
-Place your `age` identity key at `~/.age/chezmoi.key` (mode `600`) first so encrypted files can be decrypted, then initialize:
+1. Place your `age` identity key at `~/.age/chezmoi.key` (mode `600`) so encrypted files can be decrypted.
+2. Apply dotfiles with chezmoi (this also auto-enables user systemd timers on Linux via `run_onchange_`):
 
 ```sh
 chezmoi init --apply lqvp/dotfiles
+```
+
+3. Bootstrap Arch packages, CLI tools, and systemd timers via the modular setup scripts:
+
+```sh
+# Full bootstrap (Arch packages + paru + CLI tools + systemd)
+~/.local/share/chezmoi/scripts/setup.sh --all
+
+# Or run individual phases (supports --dry-run)
+~/.local/share/chezmoi/scripts/setup.sh --arch
+~/.local/share/chezmoi/scripts/setup.sh --tools
+~/.local/share/chezmoi/scripts/setup.sh --systemd
 ```
 
 To update an existing machine:
 
 ```sh
 chezmoi update
-```
-
-To enable the weekly package snapshot timer:
-
-```sh
-systemctl --user enable --now dotfiles-snapshot.timer
-```
-
-To restore Arch packages from the saved lists:
-
-```sh
-sudo pacman -S --needed - < ~/.local/share/chezmoi/packages/pkglist.txt
-paru -S --needed - < ~/.local/share/chezmoi/packages/aurlist.txt
 ```
 
 ## What's Included
@@ -40,7 +40,7 @@ paru -S --needed - < ~/.local/share/chezmoi/packages/aurlist.txt
 | **System & UI** | `btop`, `bottom`, `fastfetch`, `rofi`, `flameshot`, `fontconfig` | System monitors, launcher, fonts |
 | **IME** | `fcitx5` | US layout + `sweetime` / `hazkey` |
 | **Git** | `.gitconfig`, `git/ignore`, `lazygit` | `git-delta` pager, GPG signing, `gh` credential helper, `zdiff3` conflicts |
-| **Packages & Automation** | `packages/*.txt`, `dotfiles-snapshot`, `systemd/user` | Snapshots for pacman, AUR, `cargo`, `go`, `uv`, and `mise` (weekly systemd timer) |
+| **Bootstrap & Snapshots** | `scripts/setup*.sh`, `packages/*.txt`, `dotfiles-snapshot`, `systemd/user` | Modular Arch/tool setup scripts + weekly auto-snapshot for pacman, AUR, `cargo`, `go`, `uv`, and `mise` |
 
 ## Key Shell Shortcuts & Aliases
 

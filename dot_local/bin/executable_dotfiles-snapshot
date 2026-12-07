@@ -16,10 +16,20 @@ if command -v cargo >/dev/null 2>&1; then
   cargo install --list | awk '/^[a-zA-Z0-9_-]+ v/{print $1}' | sort > "${OUT_DIR}/cargo.txt"
 fi
 
-# go install
+# go install (extract module path via `go version -m`)
 GO_BIN="${GOPATH:-$HOME/.local/share/go}/bin"
-if [[ -d "${GO_BIN}" ]]; then
-  ls -1 "${GO_BIN}" | sort > "${OUT_DIR}/go.txt"
+if [[ -d "${GO_BIN}" ]] && command -v go >/dev/null 2>&1; then
+  {
+    for bin in "${GO_BIN}"/*; do
+      [[ -f "${bin}" && -x "${bin}" ]] || continue
+      mod_path="$(go version -m "${bin}" 2>/dev/null | awk '$1=="path"{print $2; exit}')"
+      if [[ -n "${mod_path}" && "${mod_path}" != "command-line-arguments" ]]; then
+        echo "${mod_path}"
+      else
+        echo "# $(basename "${bin}") (local/unknown module path)"
+      fi
+    done
+  } | sort -u > "${OUT_DIR}/go.txt"
 fi
 
 # uv tool

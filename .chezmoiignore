@@ -1,6 +1,7 @@
-# Repo docs & package lists
+# Repo docs, package lists & bootstrap scripts
 README.md
 packages/**
+scripts/**
 
 # Runtime logs and crash artifacts
 .config/**/btop.log
