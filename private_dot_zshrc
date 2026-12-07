@@ -143,9 +143,10 @@ if (( $+commands[bat] )); then
 fi
 
 # Other modern CLI replacements
-(( $+commands[dust] )) && alias du='dust'
-(( $+commands[duf] ))  && alias df='duf'
-(( $+commands[nvim] )) && { alias vi='nvim'; alias vim='nvim'; }
+(( $+commands[dust] ))    && alias du='dust'
+(( $+commands[duf] ))     && alias df='duf'
+(( $+commands[lazygit] )) && alias lg='lazygit'
+(( $+commands[nvim] ))    && { alias vi='nvim'; alias vim='nvim'; }
 alias grep='grep --color=auto'
 
 # fzf (Catppuccin Frappe + fd + bat/eza previews)

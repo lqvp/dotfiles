@@ -2,6 +2,17 @@
 	name = lqvp
 	email = 183242690+lqvp@users.noreply.github.com
 	signingkey = E25F306A59E5DC29
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	line-numbers = true
+	dark = true
+	syntax-theme = Catppuccin Frappe
+[merge]
+	conflictStyle = zdiff3
 [commit]
 	gpgsign = true
 [tag]
@@ -20,5 +31,6 @@
 	prune = true
 [diff]
 	algorithm = histogram
+	colorMoved = default
 [rerere]
 	enabled = true
