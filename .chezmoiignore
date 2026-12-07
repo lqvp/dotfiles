@@ -13,8 +13,8 @@ dot_config/fcitx/dbus/private_*
 dot_config/fcitx5/conf/cached_layouts
 .config/fcitx5/conf/cached_layouts
 
-# Third-party vendored themes
-.config/alacritty/themes/**
+# Third-party vendored themes (catppuccin_frappe.toml is fetched via .chezmoiexternal.toml)
+.config/alacritty/themes/.git/**
 
 # Nested git metadata
 dot_config/**/dot_git/**

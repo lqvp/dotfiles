@@ -6,6 +6,21 @@ export EDITOR="${EDITOR:-nvim}"
 export VISUAL="$EDITOR"
 export PNPM_HOME="$HOME/.local/share/pnpm"
 export GOPATH="${GOPATH:-$HOME/go}"
+export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
+
+# Cache `eval "$(tool init zsh)"` outputs; auto-refresh when binary updates
+_cache_eval() {
+  local name="$1"; shift
+  local bin="$1"
+  (( $+commands[$bin] )) || return 0
+  local cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+  local cache_file="$cache_dir/${name}.zsh"
+  if [[ ! -s "$cache_file" || "${commands[$bin]}" -nt "$cache_file" ]]; then
+    mkdir -p "$cache_dir"
+    "$@" >| "$cache_file"
+  fi
+  source "$cache_file"
+}
 
 # XDG Data Dirs (Flatpak)
 for _xdg_dir in /var/lib/flatpak/exports/share "$HOME/.local/share/flatpak/exports/share"; do
@@ -171,7 +186,7 @@ if (( $+commands[fzf] )); then
     export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --icons --color=always {}'"
   fi
 
-  source <(fzf --zsh)
+  _cache_eval fzf fzf --zsh
 fi
 
 # yazi wrapper (cd to last directory on exit)
@@ -185,9 +200,9 @@ if (( $+commands[yazi] )); then
   }
 fi
 
-(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
-(( $+commands[mise] ))   && eval "$(mise activate zsh)"
-(( $+commands[tirith] )) && eval "$(tirith init --shell zsh)"
+_cache_eval zoxide zoxide init zsh
+_cache_eval mise mise activate zsh
+_cache_eval tirith tirith init --shell zsh
 
 # =============================================================================
 # Shell Integrations & Prompt
@@ -215,8 +230,8 @@ if [[ "$TERM_PROGRAM" == "kiro" ]] && (( $+commands[kiro] )); then
   . "$(kiro --locate-shell-integration-path zsh)"
 fi
 
-if [[ "$TERM" != "dumb" ]] && (( $+commands[starship] )); then
-  eval "$(starship init zsh)"
+if [[ "$TERM" != "dumb" ]]; then
+  _cache_eval starship starship init zsh
 fi
 
 # =============================================================================

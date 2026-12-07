@@ -1,0 +1,45 @@
+# chezmoi.yazi plugin keybindings (prefix: C)
+[[mgr.prepend_keymap]]
+on = [ "C", "a" ]
+run = "plugin chezmoi add"
+desc = "Chezmoi add"
+
+[[mgr.prepend_keymap]]
+on = [ "C", "r" ]
+run = "plugin chezmoi re-add"
+desc = "Chezmoi re-add"
+
+[[mgr.prepend_keymap]]
+on = [ "C", "e" ]
+run = "plugin chezmoi edit"
+desc = "Chezmoi edit source"
+
+[[mgr.prepend_keymap]]
+on = [ "C", "d" ]
+run = "plugin chezmoi diff"
+desc = "Chezmoi diff"
+
+[[mgr.prepend_keymap]]
+on = [ "C", "p" ]
+run = "plugin chezmoi apply"
+desc = "Chezmoi apply"
+
+[[mgr.prepend_keymap]]
+on = [ "C", "s" ]
+run = "plugin chezmoi status"
+desc = "Chezmoi status"
+
+[[mgr.prepend_keymap]]
+on = [ "C", "m" ]
+run = "plugin chezmoi managed"
+desc = "Chezmoi managed (fzf)"
+
+[[mgr.prepend_keymap]]
+on = [ "C", "u" ]
+run = "plugin chezmoi unmanaged"
+desc = "Chezmoi unmanaged (fzf)"
+
+[[mgr.prepend_keymap]]
+on = [ "C", "g" ]
+run = "plugin chezmoi goto"
+desc = "Chezmoi goto source/target"

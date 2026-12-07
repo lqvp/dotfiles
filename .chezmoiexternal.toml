@@ -1,0 +1,4 @@
+[".config/alacritty/themes/themes/catppuccin_frappe.toml"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/alacritty/alacritty-theme/master/themes/catppuccin_frappe.toml"
+    refreshPeriod = "168h"

@@ -1,0 +1,5 @@
+# Ripgrep default configuration
+--smart-case
+--hidden
+--glob=!.git/*
+--glob=!node_modules/*
