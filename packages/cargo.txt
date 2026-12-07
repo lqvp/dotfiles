@@ -1,0 +1,13 @@
+apple-codesign
+cargo-deny
+cargo-edit
+cargo-update
+crown
+droidsaw
+feroxbuster
+flutter_rust_bridge_codegen
+just
+rustscan
+taplo-cli
+wasm-pack
+worker-build

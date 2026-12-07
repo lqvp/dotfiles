@@ -222,6 +222,7 @@ kclock
 kdeconnect
 kdialog
 kdiskmark
+kfind
 kimageformats
 kio-admin
 kio-gdrive

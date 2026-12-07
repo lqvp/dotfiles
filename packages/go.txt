@@ -1,0 +1,17 @@
+amass
+assetfinder
+blogwatcher
+dalfox
+ffuf
+gemini
+gopls
+katana
+kerbrute
+kube-bench
+naabu
+nuclei
+riptide
+rscan
+shuffledns
+staticcheck
+subfinder
