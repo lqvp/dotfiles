@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_DIR="${HOME}/.local/share/chezmoi"
+OUT_DIR="${REPO_DIR}/packages"
+mkdir -p "${OUT_DIR}"
+
+# Arch official & AUR
+if command -v pacman >/dev/null 2>&1; then
+  pacman -Qqen > "${OUT_DIR}/pkglist.txt"
+  pacman -Qqem > "${OUT_DIR}/aurlist.txt"
+fi
+
+# cargo install
+if command -v cargo >/dev/null 2>&1; then
+  cargo install --list | awk '/^[a-zA-Z0-9_-]+ v/{print $1}' | sort > "${OUT_DIR}/cargo.txt"
+fi
+
+# go install
+GO_BIN="${GOPATH:-$HOME/.local/share/go}/bin"
+if [[ -d "${GO_BIN}" ]]; then
+  ls -1 "${GO_BIN}" | sort > "${OUT_DIR}/go.txt"
+fi
+
+# uv tool
+if command -v uv >/dev/null 2>&1; then
+  uv tool list | awk '/^[a-zA-Z0-9_-]+ v/{print $1}' | sort > "${OUT_DIR}/uv-tools.txt"
+fi
+
+# pipx (if any remaining)
+if command -v pipx >/dev/null 2>&1; then
+  pipx list --short 2>/dev/null | awk '{print $1}' | sort > "${OUT_DIR}/pipx.txt" || true
+fi
+
+# mise
+if command -v mise >/dev/null 2>&1; then
+  mise ls --installed --global --json 2>/dev/null \
+    | python3 -c 'import sys,json; d=json.load(sys.stdin); print("\n".join(sorted(f"{k}@{v[0][\"version\"]}" for k,v in d.items() if v)))' \
+    > "${OUT_DIR}/mise.txt" 2>/dev/null || true
+fi
+
+cd "${REPO_DIR}"
+git add packages/
+if ! git diff --cached --quiet; then
+  git commit -m "chore(packages): snapshot installed tools ($(date +%Y-%m-%d))"
+  git push origin master
+  echo "Snapshot updated and pushed."
+else
+  echo "No package list changes."
+fi

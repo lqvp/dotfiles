@@ -148,10 +148,10 @@ bindkey '^[[3;3~' kill-word
 
 # eza (ls replacement)
 if (( $+commands[eza] )); then
-  alias ls='eza --icons'
-  alias ll='eza -la --icons --git'
-  alias la='eza -a --icons'
-  alias lt='eza --tree --level=2 --icons'
+  alias ls='eza --icons=auto'
+  alias ll='eza -la --icons=auto --git'
+  alias la='eza -a --icons=auto'
+  alias lt='eza --tree --level=2 --icons=auto'
 else
   alias ls='ls --color=auto'
   alias ll='ls -la --color=auto'
