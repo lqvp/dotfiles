@@ -21,6 +21,6 @@ gui:
     searchingActiveBorderColor:
       - '#e5c890'
 git:
-  pagers:
+  diffRenderers:
     - colorArg: always
-      pager: delta --dark --paging=never
+      command: delta --dark --paging=never
