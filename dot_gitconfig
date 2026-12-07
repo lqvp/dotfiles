@@ -1,0 +1,16 @@
+[user]
+	name = lqvp
+	email = 183242690+lqvp@users.noreply.github.com
+	signingkey = E25F306A59E5DC29
+[commit]
+	gpgsign = true
+[tag]
+	gpgSign = true
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[init]
+	defaultBranch = master

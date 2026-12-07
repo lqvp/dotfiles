@@ -1,11 +1,19 @@
-# Ignore runtime logs and crash artifacts
-# Keep these out of chezmoi diff/apply to avoid noisy, machine-specific churn.
+# Machine-local secrets and overrides
+.zshrc.local
+
+# Runtime logs and crash artifacts
 dot_config/**/btop.log
 dot_config/**/private_crash.log
 dot_config/**/*.log
 
-# Ignore runtime/private DBus artifact
+# Runtime/cache artifacts
 dot_config/fcitx/dbus/private_*
+dot_config/fcitx5/conf/cached_layouts
+.config/fcitx5/conf/cached_layouts
 
-# Ignore nested git metadata accidentally vendored into dotfiles
+# Third-party vendored themes
+.config/alacritty/themes/**
+
+# Nested git metadata
 dot_config/**/dot_git/**
+.config/**/.git/**

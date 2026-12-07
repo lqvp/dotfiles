@@ -4,19 +4,19 @@ Name=Default
 # Layout
 Default Layout=us
 # Default Input Method
-DefaultIM=hazkey
+DefaultIM=sweetime
 
 [Groups/0/Items/0]
 # Name
 Name=keyboard-us
 # Layout
-Layout=
+# Layout=
 
 [Groups/0/Items/1]
 # Name
-Name=hazkey
+Name=sweetime
 # Layout
-Layout=us
+# Layout=
 
 [GroupOrder]
 0=Default

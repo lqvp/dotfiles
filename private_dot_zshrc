@@ -1,0 +1,156 @@
+# =============================================================================
+# Environment Variables & PATH
+# =============================================================================
+
+export EDITOR="${EDITOR:-nvim}"
+export PNPM_HOME="$HOME/.local/share/pnpm"
+export GOPATH="${GOPATH:-$HOME/go}"
+
+# XDG Data Dirs (Flatpak)
+for _xdg_dir in /var/lib/flatpak/exports/share "$HOME/.local/share/flatpak/exports/share"; do
+  if [[ -d "$_xdg_dir" && ":$XDG_DATA_DIRS:" != *":$_xdg_dir:"* ]]; then
+    export XDG_DATA_DIRS="$_xdg_dir${XDG_DATA_DIRS:+:$XDG_DATA_DIRS}"
+  fi
+done
+unset _xdg_dir
+
+# PATH (deduplicated, only existing directories)
+typeset -U path PATH
+_prepend_paths=()
+for _p in \
+  "$HOME/.local/bin" \
+  "$HOME/.cargo/bin" \
+  "$HOME/.deno/bin" \
+  "$GOPATH/bin" \
+  "$PNPM_HOME" \
+  "$HOME/.lmstudio/bin" \
+  "$HOME/.mimocode/bin" \
+  "$HOME/.strix/bin" \
+  "$HOME/.grok/bin" \
+  "$HOME/.cyberstrike/bin" \
+  "$HOME/.qwenpaw/bin" \
+  "$HOME/.opencode/bin"
+do
+  [[ -d "$_p" ]] && _prepend_paths+=("$_p")
+done
+path=("${_prepend_paths[@]}" $path)
+unset _prepend_paths _p
+export PATH
+
+# mise AGE SSH identity
+[[ -f "$HOME/.ssh/id_ed25519" ]] && export MISE_AGE_SSH_IDENTITY_FILES=("$HOME/.ssh/id_ed25519")
+
+# =============================================================================
+# History
+# =============================================================================
+
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY          # Share history across sessions
+setopt HIST_IGNORE_DUPS       # Ignore consecutive duplicates
+setopt HIST_IGNORE_ALL_DUPS   # Remove older duplicate entries
+setopt HIST_IGNORE_SPACE      # Ignore commands starting with a space
+setopt HIST_REDUCE_BLANKS     # Remove superfluous blanks
+
+# =============================================================================
+# Completions
+# =============================================================================
+
+[[ -d "$HOME/.zsh/completions" ]] && fpath=("$HOME/.zsh/completions" $fpath)
+[[ -d "$HOME/.grok/completions/zsh" ]] && fpath=("$HOME/.grok/completions/zsh" $fpath)
+
+autoload -Uz compinit
+if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then
+  compinit
+else
+  compinit -C
+fi
+
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' # Case-insensitive matching
+zstyle ':completion:*' menu select                  # Arrow-key menu selection
+
+# =============================================================================
+# Zinit & Plugins
+# =============================================================================
+
+ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
+if [[ ! -f "$ZINIT_HOME/zinit.zsh" ]]; then
+  print -P "%F{33}Installing zdharma-continuum/zinit…%f"
+  command mkdir -p "$(dirname "$ZINIT_HOME")" && command chmod g-rwX "$(dirname "$ZINIT_HOME")"
+  command git clone https://github.com/zdharma-continuum/zinit "$ZINIT_HOME" || \
+    print -P "%F{160}zinit clone failed.%f"
+fi
+
+if [[ -f "$ZINIT_HOME/zinit.zsh" ]]; then
+  source "$ZINIT_HOME/zinit.zsh"
+  autoload -Uz _zinit
+  (( ${+_comps} )) && _comps[zinit]=_zinit
+
+  zinit light zsh-users/zsh-autosuggestions
+  zinit light zsh-users/zsh-syntax-highlighting
+  zinit load azu/ni.zsh
+fi
+
+# =============================================================================
+# Keybindings
+# =============================================================================
+
+bindkey -e
+
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+
+[[ -n "${key[Up]}"   ]] && bindkey -- "${key[Up]}"   up-line-or-beginning-search
+[[ -n "${key[Down]}" ]] && bindkey -- "${key[Down]}" down-line-or-beginning-search
+
+bindkey "^[[1;5C" forward-word
+bindkey "^[[1;5D" backward-word
+bindkey "^[[3~"   delete-char
+bindkey '^[[3;3~' kill-word
+
+# =============================================================================
+# Aliases & Modern CLI Tools
+# =============================================================================
+
+if (( $+commands[eza] )); then
+  alias ls='eza --icons'
+  alias ll='eza -la --icons --git'
+  alias la='eza -a --icons'
+  alias lt='eza --tree --level=2 --icons'
+else
+  alias ls='ls --color=auto'
+  alias ll='ls -la --color=auto'
+fi
+
+alias grep='grep --color=auto'
+
+if (( $+commands[bat] )); then
+  export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+fi
+
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+(( $+commands[fzf] ))    && source <(fzf --zsh)
+(( $+commands[mise] ))   && eval "$(mise activate zsh)"
+(( $+commands[tirith] )) && eval "$(tirith init --shell zsh)"
+
+# =============================================================================
+# Shell Integrations & Prompt
+# =============================================================================
+
+[[ -f /usr/share/nvm/init-nvm.sh ]] && source /usr/share/nvm/init-nvm.sh
+
+if [[ "$TERM_PROGRAM" == "kiro" ]] && (( $+commands[kiro] )); then
+  . "$(kiro --locate-shell-integration-path zsh)"
+fi
+
+if [[ "$TERM" != "dumb" ]] && (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
+fi
+
+# =============================================================================
+# Local Overrides (secrets, machine-specific env vars)
+# =============================================================================
+
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
