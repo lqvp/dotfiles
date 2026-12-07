@@ -1,2 +1,8 @@
 [settings]
 experimental = true
+idiomatic_version_file_enable_tools = ["node"]
+
+[tools]
+node = "24.17.0"
+pnpm = "latest"
+yarn = "1"
