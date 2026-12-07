@@ -2,9 +2,7 @@
 # ~/.zprofile
 #
 
-[[ -f "$HOME/.bashrc" ]] && . "$HOME/.bashrc"
-
-# Ensure ~/.local/bin is in PATH (pipx / local binaries)
+# Ensure ~/.local/bin is in PATH (local binaries)
 case ":$PATH:" in
   *":$HOME/.local/bin:"*) ;;
   *) export PATH="$HOME/.local/bin:$PATH" ;;

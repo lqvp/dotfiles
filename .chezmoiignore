@@ -3,18 +3,16 @@ README.md
 packages/**
 
 # Runtime logs and crash artifacts
-dot_config/**/btop.log
-dot_config/**/private_crash.log
-dot_config/**/*.log
+.config/**/btop.log
+.config/**/crash.log
+.config/**/*.log
 
 # Runtime/cache artifacts
-dot_config/fcitx/dbus/private_*
-dot_config/fcitx5/conf/cached_layouts
+.config/fcitx/dbus/*
 .config/fcitx5/conf/cached_layouts
 
 # Third-party vendored themes (catppuccin_frappe.toml is fetched via .chezmoiexternal.toml)
 .config/alacritty/themes/.git/**
 
 # Nested git metadata
-dot_config/**/dot_git/**
 .config/**/.git/**

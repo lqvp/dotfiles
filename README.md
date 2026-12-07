@@ -4,6 +4,8 @@ Personal dotfiles for Arch Linux, managed with [chezmoi](https://www.chezmoi.io/
 
 ## Setup
 
+Place your `age` identity key at `~/.age/chezmoi.key` (mode `600`) first so encrypted files can be decrypted, then initialize:
+
 ```sh
 chezmoi init --apply lqvp/dotfiles
 ```
@@ -12,6 +14,12 @@ To update an existing machine:
 
 ```sh
 chezmoi update
+```
+
+To enable the weekly package snapshot timer:
+
+```sh
+systemctl --user enable --now dotfiles-snapshot.timer
 ```
 
 To restore Arch packages from the saved lists:
@@ -25,14 +33,14 @@ paru -S --needed - < ~/.local/share/chezmoi/packages/aurlist.txt
 
 | Category | Tools / Files | Notes |
 | --- | --- | --- |
-| **Shell** | `zsh`, `zinit`, `starship` | Deduplicated `PATH`, 24h cached `compinit`, lazy-loaded `nvm`, custom completions in `~/.zsh/completions/` |
-| **CLI Integrations** | `eza`, `bat`, `fd`, `rg`, `fzf`, `zoxide`, `dust`, `duf`, `yazi`, `lazygit`, `mise`, `tirith` | `ls`/`cat`/`du`/`df`/`lg` aliases, `fzf` previews (`bat`/`eza`), `y()` wrapper for `yazi` |
-| **Terminals** | `ghostty`, `alacritty`, `tmux` | Catppuccin Frappé, `opacity`/`blur` enabled |
+| **Shell** | `zsh`, `zinit`, `starship`, `mise` | Deduplicated `PATH`, XDG history/cache, 24h cached `compinit`, turbo-loaded plugins, cached tool init |
+| **CLI Integrations** | `eza`, `bat`, `fd`, `rg`, `fzf`, `zoxide`, `dust`, `duf`, `yazi`, `lazygit`, `tirith` | `ls`/`cat`/`du`/`df`/`lg` aliases, `fzf` previews (`bat`/`eza`), `y()` wrapper for `yazi` |
+| **Terminals** | `ghostty`, `alacritty`, `tmux` | Catppuccin Frappé, `opacity`/`blur` enabled, Alacritty theme via `.chezmoiexternal.toml` |
 | **Editor** | `nvim` | NvChad-based configuration |
 | **System & UI** | `btop`, `bottom`, `fastfetch`, `rofi`, `flameshot`, `fontconfig` | System monitors, launcher, fonts |
 | **IME** | `fcitx5` | US layout + `sweetime` / `hazkey` |
 | **Git** | `.gitconfig`, `git/ignore`, `lazygit` | `git-delta` pager, GPG signing, `gh` credential helper, `zdiff3` conflicts |
-| **Packages** | `packages/pkglist.txt`, `packages/aurlist.txt` | Explicitly installed Arch official & AUR package snapshots |
+| **Packages & Automation** | `packages/*.txt`, `dotfiles-snapshot`, `systemd/user` | Snapshots for pacman, AUR, `cargo`, `go`, `uv`, and `mise` (weekly systemd timer) |
 
 ## Key Shell Shortcuts & Aliases
 
@@ -44,6 +52,6 @@ paru -S --needed - < ~/.local/share/chezmoi/packages/aurlist.txt
 - `z` / `zi` → `zoxide` smart directory jumping
 - `Ctrl-T` / `Alt-C` / `Ctrl-R` → `fzf` + `fd` with `bat` / `eza` previews
 
-## Machine-Local Overrides
+## Secrets & Machine-Local Overrides
 
-Secrets, API keys, and machine-specific environment variables live in `~/.zshrc.local`, which is sourced at the end of `.zshrc` and ignored by `chezmoi` via `.chezmoiignore`.
+Secrets, API keys, and machine-specific environment variables live in `~/.zshrc.local`, which is sourced at the end of `.zshrc` and stored encrypted in this repository via `age` (`encrypted_private_dot_zshrc.local.age`). The chezmoi encryption configuration is bootstrapped automatically from `.chezmoi.toml.tmpl`.

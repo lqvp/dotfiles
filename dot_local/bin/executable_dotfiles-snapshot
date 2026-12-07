@@ -27,16 +27,11 @@ if command -v uv >/dev/null 2>&1; then
   uv tool list | awk '/^[a-zA-Z0-9_-]+ v/{print $1}' | sort > "${OUT_DIR}/uv-tools.txt"
 fi
 
-# pipx (if any remaining)
-if command -v pipx >/dev/null 2>&1; then
-  pipx list --short 2>/dev/null | awk '{print $1}' | sort > "${OUT_DIR}/pipx.txt" || true
-fi
-
 # mise
-if command -v mise >/dev/null 2>&1; then
+if command -v mise >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
   mise ls --installed --global --json 2>/dev/null \
-    | python3 -c 'import sys,json; d=json.load(sys.stdin); print("\n".join(sorted(f"{k}@{v[0][\"version\"]}" for k,v in d.items() if v)))' \
-    > "${OUT_DIR}/mise.txt" 2>/dev/null || true
+    | jq -r 'to_entries[] | select(.value | length > 0) | "\(.key)@\(.value[0].version)"' \
+    | sort > "${OUT_DIR}/mise.txt"
 fi
 
 cd "${REPO_DIR}"

@@ -76,7 +76,8 @@ setopt PUSHD_SILENT
 setopt INTERACTIVE_COMMENTS   # Allow # comments in interactive shell
 setopt NO_BEEP
 
-HISTFILE="$HOME/.zsh_history"
+mkdir -p "$XDG_STATE_HOME/zsh"
+HISTFILE="$XDG_STATE_HOME/zsh/history"
 HISTSIZE=50000
 SAVEHIST=50000
 setopt SHARE_HISTORY          # Share history across sessions
@@ -93,11 +94,14 @@ setopt HIST_REDUCE_BLANKS     # Remove superfluous blanks
 [[ -d "$HOME/.grok/completions/zsh" ]] && fpath=("$HOME/.grok/completions/zsh" $fpath)
 
 autoload -Uz compinit
-if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then
-  compinit
+_zcompdump="$XDG_CACHE_HOME/zsh/zcompdump"
+mkdir -p "${_zcompdump:h}"
+if [[ -n ${_zcompdump}(#qN.mh+24) || ! -f "$_zcompdump" ]]; then
+  compinit -d "$_zcompdump"
 else
-  compinit -C
+  compinit -C -d "$_zcompdump"
 fi
+unset _zcompdump
 
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' # Case-insensitive matching
 zstyle ':completion:*' menu select                  # Arrow-key menu selection
@@ -119,9 +123,12 @@ if [[ -f "$ZINIT_HOME/zinit.zsh" ]]; then
   autoload -Uz _zinit
   (( ${+_comps} )) && _comps[zinit]=_zinit
 
+  zinit ice wait lucid atload'_zsh_autosuggest_start'
   zinit light zsh-users/zsh-autosuggestions
-  zinit light zsh-users/zsh-syntax-highlighting
+  zinit ice wait lucid
   zinit load azu/ni.zsh
+  zinit ice wait lucid
+  zinit light zsh-users/zsh-syntax-highlighting
 fi
 
 # =============================================================================
