@@ -31,6 +31,8 @@ fi
 
 TIMERS=(
   dotfiles-snapshot.timer
+  dsh-backup.timer
+  dsh-sessions-backup.timer
 )
 
 echo "[setup-systemd] Reloading user systemd daemon..."

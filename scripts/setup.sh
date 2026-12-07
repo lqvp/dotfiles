@@ -10,9 +10,10 @@ Usage: setup.sh [OPTIONS]
 Modular environment bootstrap for Arch Linux dotfiles.
 
 Options:
-  --all        Run all setup phases (arch -> tools -> systemd)
+  --all        Run all setup phases (arch -> tools -> dsh -> systemd)
   --arch       Install Arch official/AUR packages (paru) and set zsh as default shell
   --tools      Restore language/CLI tools (mise, uv, cargo, go, yazi plugins)
+  --dsh        Clone/update lqvp/dsh-backup (auto-restores if ~/.dsh is missing)
   --systemd    Reload and enable user systemd timers
   --dry-run    Show what would be executed without making changes
   -h, --help   Show this help message
@@ -20,7 +21,7 @@ Options:
 Examples:
   ./scripts/setup.sh --all
   ./scripts/setup.sh --arch --systemd
-  ./scripts/setup.sh --tools --dry-run
+  ./scripts/setup.sh --dsh --dry-run
 EOF
 }
 
@@ -31,6 +32,7 @@ fi
 
 DO_ARCH=0
 DO_TOOLS=0
+DO_DSH=0
 DO_SYSTEMD=0
 EXTRA_ARGS=()
 
@@ -39,10 +41,12 @@ for arg in "$@"; do
     --all)
       DO_ARCH=1
       DO_TOOLS=1
+      DO_DSH=1
       DO_SYSTEMD=1
       ;;
     --arch)    DO_ARCH=1 ;;
     --tools)   DO_TOOLS=1 ;;
+    --dsh)     DO_DSH=1 ;;
     --systemd) DO_SYSTEMD=1 ;;
     --dry-run) EXTRA_ARGS+=(--dry-run) ;;
     -h|--help)
@@ -67,6 +71,10 @@ fi
 
 if [[ $DO_TOOLS -eq 1 ]]; then
   "${SCRIPT_DIR}/setup-tools.sh" "${EXTRA_ARGS[@]}"
+fi
+
+if [[ $DO_DSH -eq 1 ]]; then
+  "${SCRIPT_DIR}/setup-dsh.sh" "${EXTRA_ARGS[@]}"
 fi
 
 if [[ $DO_SYSTEMD -eq 1 ]]; then

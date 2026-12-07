@@ -1,0 +1,9 @@
+[Unit]
+Description=DSH sessions weekly archive (tar.zst + Google Drive)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/dsh-sessions-backup.sh
+Nice=15
+IOSchedulingClass=idle

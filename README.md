@@ -20,6 +20,7 @@ chezmoi init --apply lqvp/dotfiles
 # Or run individual phases (supports --dry-run)
 ~/.local/share/chezmoi/scripts/setup.sh --arch
 ~/.local/share/chezmoi/scripts/setup.sh --tools
+~/.local/share/chezmoi/scripts/setup.sh --dsh
 ~/.local/share/chezmoi/scripts/setup.sh --systemd
 ```
 

@@ -1,0 +1,9 @@
+[Unit]
+Description=DSH config backup (git commit + push)
+Documentation=file:%h/backups/dsh/README.md
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/dsh-backup.sh
+Nice=10
