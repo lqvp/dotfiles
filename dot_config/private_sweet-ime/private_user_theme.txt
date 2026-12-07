@@ -1,0 +1,12 @@
+bg = fff4f7
+text = 4a2332
+sub = a06a7d
+hover = e85a8a
+hover_alpha = 0.14
+accent = e85a8a
+border = f5c6d6
+bg_alpha = 0.88
+panel_padding = 6
+dark = false
+acrylic = false
+acrylic_blur = standard

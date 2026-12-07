@@ -1,0 +1,34 @@
+#! version 4
+# Sweet IME key bindings: <key> <action> [always|composing|idle]
+Kanji              ime_toggle
+Ctrl+Space         ime_toggle
+ImeOn              ime_on
+Henkan             ime_on
+Kana               ime_on
+ImeOff             ime_off
+Muhenkan           ime_off
+Eisu               ime_toggle
+Space              convert
+Shift+Space        half_space
+Enter              commit
+Escape             cancel
+Backspace          backspace
+Delete             delete
+Tab                suggest
+Left               left
+Right              right
+Up                 up
+Down               down
+Home               home
+End                end
+PageUp             page_up
+PageDown           page_down
+Shift+Left         shrink
+Shift+Right        extend
+F6                 hiragana
+F7                 katakana
+F8                 half_katakana
+F9                 full_ascii
+F10                half_ascii
+Ctrl+Backspace     undo_commit           idle
+Ctrl+F12           report_commit         idle
