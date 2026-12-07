@@ -141,6 +141,8 @@ if [[ ! -f "$ZINIT_HOME/zinit.zsh" ]]; then
 fi
 
 if [[ -f "$ZINIT_HOME/zinit.zsh" ]]; then
+  typeset -A ZINIT
+  ZINIT[ZCOMPDUMP_PATH]="$XDG_CACHE_HOME/zsh/zcompdump"
   source "$ZINIT_HOME/zinit.zsh"
   autoload -Uz _zinit
   (( ${+_comps} )) && _comps[zinit]=_zinit
