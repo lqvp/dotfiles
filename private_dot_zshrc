@@ -202,7 +202,7 @@ if (( $+commands[yazi] )); then
 fi
 
 _cache_eval zoxide zoxide init zsh
-_cache_eval mise mise activate zsh
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
 _cache_eval tirith tirith init --shell zsh
 
 # =============================================================================
