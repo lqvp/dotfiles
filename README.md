@@ -33,7 +33,7 @@ chezmoi update
 
 | Category | Tools / Files | Notes |
 | --- | --- | --- |
-| **Shell** | `zsh`, `zinit`, `starship`, `mise` | Deduplicated `PATH`, XDG history/cache, 24h cached `compinit`, turbo-loaded plugins, cached tool init |
+| **Shell** | `zsh`, `zinit`, `starship`, `mise` | Deduplicated `PATH`, XDG history/cache, 24h cached+`zcompile` `compinit`, `fzf-tab` / `fast-syntax-highlighting` / `zsh-autosuggestions` / `zsh-completions` / `zsh-autopair` (turbo) |
 | **CLI Integrations** | `eza`, `bat`, `fd`, `rg`, `fzf`, `zoxide`, `dust`, `duf`, `yazi`, `lazygit`, `tirith` | `ls`/`cat`/`du`/`df`/`lg` aliases, `fzf` previews (`bat`/`eza`), `y()` wrapper for `yazi` |
 | **Terminals** | `ghostty`, `alacritty`, `tmux` | Catppuccin Frappé, `opacity`/`blur` enabled, Alacritty theme via `.chezmoiexternal.toml` |
 | **Editor** | `nvim` | NvChad-based configuration |

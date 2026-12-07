@@ -16,7 +16,7 @@ export PNPM_HOME="$XDG_DATA_HOME/pnpm"
 export GOPATH="$XDG_DATA_HOME/go"
 export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/config"
 
-# Cache `eval "$(tool init zsh)"` outputs; auto-refresh when binary updates
+# Cache `eval "$(tool init zsh)"` outputs with zcompile; auto-refresh when binary updates
 _cache_eval() {
   local name="$1"; shift
   local bin="$1"
@@ -26,6 +26,9 @@ _cache_eval() {
   if [[ ! -s "$cache_file" || "${commands[$bin]}" -nt "$cache_file" ]]; then
     mkdir -p "$cache_dir"
     "$@" >| "$cache_file"
+    zcompile "$cache_file"
+  elif [[ ! -f "${cache_file}.zwc" || "$cache_file" -nt "${cache_file}.zwc" ]]; then
+    zcompile "$cache_file"
   fi
   source "$cache_file"
 }
@@ -96,15 +99,34 @@ setopt HIST_REDUCE_BLANKS     # Remove superfluous blanks
 autoload -Uz compinit
 _zcompdump="$XDG_CACHE_HOME/zsh/zcompdump"
 mkdir -p "${_zcompdump:h}"
-if [[ -n ${_zcompdump}(#qN.mh+24) || ! -f "$_zcompdump" ]]; then
+typeset -a _zcompdump_stale
+_zcompdump_stale=(${_zcompdump}(N.mh+24))
+if [[ ! -f "$_zcompdump" || ${#_zcompdump_stale} -gt 0 ]]; then
   compinit -d "$_zcompdump"
+  zcompile "$_zcompdump"
 else
   compinit -C -d "$_zcompdump"
+  [[ ! -f "${_zcompdump}.zwc" || "$_zcompdump" -nt "${_zcompdump}.zwc" ]] && zcompile "$_zcompdump"
 fi
-unset _zcompdump
+unset _zcompdump _zcompdump_stale
 
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' # Case-insensitive matching
-zstyle ':completion:*' menu select                  # Arrow-key menu selection
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'       # Case-insensitive matching
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"   # Colorized completion items
+zstyle ':completion:*:descriptions' format '[%d]'         # Group headers
+if (( $+commands[fzf] )); then
+  zstyle ':completion:*' menu no                          # Delegate menu to fzf-tab
+  zstyle ':fzf-tab:*' use-fzf-default-opts yes
+  zstyle ':fzf-tab:*' switch-group '<' '>'
+  if (( $+commands[eza] )); then
+    zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza --tree --level=2 --icons --color=always $realpath'
+    zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'eza --tree --level=2 --icons --color=always $realpath'
+  fi
+  if (( $+commands[bat] && $+commands[eza] )); then
+    zstyle ':fzf-tab:complete:*:*' fzf-preview '[[ -d $realpath ]] && eza --tree --level=2 --icons --color=always $realpath || bat -n --color=always --line-range :200 $realpath 2>/dev/null'
+  fi
+else
+  zstyle ':completion:*' menu select
+fi
 
 # =============================================================================
 # Zinit & Plugins
@@ -123,12 +145,25 @@ if [[ -f "$ZINIT_HOME/zinit.zsh" ]]; then
   autoload -Uz _zinit
   (( ${+_comps} )) && _comps[zinit]=_zinit
 
+  zinit ice wait lucid blockf atpull'zinit creinstall -q .'
+  zinit light zsh-users/zsh-completions
+
+  (( $+commands[fzf] )) && {
+    zinit ice wait lucid
+    zinit light Aloxaf/fzf-tab
+  }
+
   zinit ice wait lucid atload'_zsh_autosuggest_start'
   zinit light zsh-users/zsh-autosuggestions
+
+  zinit ice wait lucid
+  zinit light hlissner/zsh-autopair
+
   zinit ice wait lucid
   zinit load azu/ni.zsh
-  zinit ice wait lucid
-  zinit light zsh-users/zsh-syntax-highlighting
+
+  zinit ice wait lucid atinit'zicdreplay'
+  zinit light zdharma-continuum/fast-syntax-highlighting
 fi
 
 # =============================================================================
@@ -137,16 +172,22 @@ fi
 
 bindkey -e
 
-autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search edit-command-line
 zle -N up-line-or-beginning-search
 zle -N down-line-or-beginning-search
+zle -N edit-command-line
 
-[[ -n "${key[Up]}"   ]] && bindkey -- "${key[Up]}"   up-line-or-beginning-search
-[[ -n "${key[Down]}" ]] && bindkey -- "${key[Down]}" down-line-or-beginning-search
+[[ -n "${terminfo[kcuu1]:-}" ]] && bindkey -- "${terminfo[kcuu1]}" up-line-or-beginning-search
+[[ -n "${terminfo[kcud1]:-}" ]] && bindkey -- "${terminfo[kcud1]}" down-line-or-beginning-search
+bindkey '^[[A'    up-line-or-beginning-search
+bindkey '^[[B'    down-line-or-beginning-search
+bindkey '^[OA'    up-line-or-beginning-search
+bindkey '^[OB'    down-line-or-beginning-search
 
-bindkey "^[[1;5C" forward-word
-bindkey "^[[1;5D" backward-word
-bindkey "^[[3~"   delete-char
+bindkey '^X^E'    edit-command-line
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
+bindkey '^[[3~'   delete-char
 bindkey '^[[3;3~' kill-word
 
 # =============================================================================
