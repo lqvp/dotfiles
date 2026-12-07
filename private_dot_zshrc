@@ -13,7 +13,7 @@ export NODE_REPL_HISTORY="$XDG_STATE_HOME/node_repl_history"
 export LESSHISTFILE="$XDG_STATE_HOME/lesshst"
 export WGETRC="$XDG_CONFIG_HOME/wget/wgetrc"
 export PNPM_HOME="$XDG_DATA_HOME/pnpm"
-export GOPATH="${GOPATH:-$HOME/go}"
+export GOPATH="$XDG_DATA_HOME/go"
 export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/config"
 
 # Cache `eval "$(tool init zsh)"` outputs; auto-refresh when binary updates
