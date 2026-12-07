@@ -354,7 +354,6 @@ python-frida-tools
 python-oletools
 python-openrazer
 python-pip
-python-pipx
 python-pyclip
 python-pycurl
 python-pytesseract
