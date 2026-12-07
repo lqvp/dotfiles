@@ -4,9 +4,17 @@
 
 export EDITOR="${EDITOR:-nvim}"
 export VISUAL="$EDITOR"
-export PNPM_HOME="$HOME/.local/share/pnpm"
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+export PYTHON_HISTORY="$XDG_STATE_HOME/python_history"
+export NODE_REPL_HISTORY="$XDG_STATE_HOME/node_repl_history"
+export LESSHISTFILE="$XDG_STATE_HOME/lesshst"
+export WGETRC="$XDG_CONFIG_HOME/wget/wgetrc"
+export PNPM_HOME="$XDG_DATA_HOME/pnpm"
 export GOPATH="${GOPATH:-$HOME/go}"
-export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
+export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/config"
 
 # Cache `eval "$(tool init zsh)"` outputs; auto-refresh when binary updates
 _cache_eval() {
