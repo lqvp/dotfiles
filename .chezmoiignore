@@ -1,7 +1,6 @@
-# Repo docs, package lists & machine-local overrides
+# Repo docs & package lists
 README.md
 packages/**
-.zshrc.local
 
 # Runtime logs and crash artifacts
 dot_config/**/btop.log
