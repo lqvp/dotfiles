@@ -1,4 +1,5 @@
-# Machine-local secrets and overrides
+# Repo docs & machine-local overrides
+README.md
 .zshrc.local
 
 # Runtime logs and crash artifacts

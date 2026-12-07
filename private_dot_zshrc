@@ -3,6 +3,7 @@
 # =============================================================================
 
 export EDITOR="${EDITOR:-nvim}"
+export VISUAL="$EDITOR"
 export PNPM_HOME="$HOME/.local/share/pnpm"
 export GOPATH="${GOPATH:-$HOME/go}"
 
@@ -41,8 +42,15 @@ export PATH
 [[ -f "$HOME/.ssh/id_ed25519" ]] && export MISE_AGE_SSH_IDENTITY_FILES=("$HOME/.ssh/id_ed25519")
 
 # =============================================================================
-# History
+# Shell Options & History
 # =============================================================================
+
+setopt AUTO_CD                # cd by typing directory name
+setopt AUTO_PUSHD             # Push old directory onto stack
+setopt PUSHD_IGNORE_DUPS
+setopt PUSHD_SILENT
+setopt INTERACTIVE_COMMENTS   # Allow # comments in interactive shell
+setopt NO_BEEP
 
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=50000
@@ -114,6 +122,7 @@ bindkey '^[[3;3~' kill-word
 # Aliases & Modern CLI Tools
 # =============================================================================
 
+# eza (ls replacement)
 if (( $+commands[eza] )); then
   alias ls='eza --icons'
   alias ll='eza -la --icons --git'
@@ -124,14 +133,58 @@ else
   alias ll='ls -la --color=auto'
 fi
 
+# bat (cat replacement & manpager, Catppuccin Frappe theme)
+if (( $+commands[bat] )); then
+  export BAT_THEME="Catppuccin Frappe"
+  export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+  export MANROFFOPT="-c"
+  alias cat='bat --paging=never'
+  alias batp='bat -pp'
+fi
+
+# Other modern CLI replacements
+(( $+commands[dust] )) && alias du='dust'
+(( $+commands[duf] ))  && alias df='duf'
+(( $+commands[nvim] )) && { alias vi='nvim'; alias vim='nvim'; }
 alias grep='grep --color=auto'
 
-if (( $+commands[bat] )); then
-  export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+# fzf (Catppuccin Frappe + fd + bat/eza previews)
+if (( $+commands[fzf] )); then
+  export FZF_DEFAULT_OPTS=" \
+    --color=bg+:#414559,bg:#303446,spinner:#f2d5cf,hl:#e78284 \
+    --color=fg:#c6d0f5,header:#e78284,info:#ca9ee6,pointer:#f2d5cf \
+    --color=marker:#babbf1,fg+:#c6d0f5,prompt:#ca9ee6,hl+:#e78284 \
+    --color=selected-bg:#51576d \
+    --border=rounded --height=60% --layout=reverse"
+
+  if (( $+commands[fd] )); then
+    export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+  fi
+
+  if (( $+commands[bat] )); then
+    export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always --line-range :300 {}'"
+  fi
+  if (( $+commands[eza] )); then
+    export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --icons --color=always {}'"
+  fi
+
+  source <(fzf --zsh)
+fi
+
+# yazi wrapper (cd to last directory on exit)
+if (( $+commands[yazi] )); then
+  function y() {
+    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+    yazi "$@" --cwd-file="$tmp"
+    IFS= read -r -d '' cwd < "$tmp"
+    [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+    rm -f -- "$tmp"
+  }
 fi
 
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
-(( $+commands[fzf] ))    && source <(fzf --zsh)
 (( $+commands[mise] ))   && eval "$(mise activate zsh)"
 (( $+commands[tirith] )) && eval "$(tirith init --shell zsh)"
 
