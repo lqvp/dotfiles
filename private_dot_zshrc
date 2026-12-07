@@ -192,7 +192,23 @@ fi
 # Shell Integrations & Prompt
 # =============================================================================
 
-[[ -f /usr/share/nvm/init-nvm.sh ]] && source /usr/share/nvm/init-nvm.sh
+# NVM (fast PATH for default version + lazy-load `nvm` command)
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if [[ -f "$NVM_DIR/alias/default" ]]; then
+  _nvm_def=$(<"$NVM_DIR/alias/default")
+  _nvm_def="${_nvm_def#v}"
+  if [[ -d "$NVM_DIR/versions/node/v${_nvm_def}/bin" ]]; then
+    path=("$NVM_DIR/versions/node/v${_nvm_def}/bin" $path)
+  fi
+  unset _nvm_def
+fi
+if [[ -f /usr/share/nvm/init-nvm.sh ]]; then
+  nvm() {
+    unfunction nvm
+    source /usr/share/nvm/init-nvm.sh
+    nvm "$@"
+  }
+fi
 
 if [[ "$TERM_PROGRAM" == "kiro" ]] && (( $+commands[kiro] )); then
   . "$(kiro --locate-shell-integration-path zsh)"
