@@ -164,7 +164,7 @@ if [[ -f "$ZINIT_HOME/zinit.zsh" ]]; then
   zinit ice wait lucid
   zinit load azu/ni.zsh
 
-  zinit ice wait lucid atinit'zicdreplay'
+  zinit ice wait lucid atinit'zicdreplay' atload'_cache_eval tirith tirith init --shell zsh'
   zinit light zdharma-continuum/fast-syntax-highlighting
 fi
 
@@ -261,7 +261,7 @@ fi
 
 _cache_eval zoxide zoxide init zsh
 (( $+commands[mise] )) && eval "$(mise activate zsh)"
-_cache_eval tirith tirith init --shell zsh
+[[ ! -f "$ZINIT_HOME/zinit.zsh" ]] && _cache_eval tirith tirith init --shell zsh
 
 # =============================================================================
 # Shell Integrations & Prompt
