@@ -249,6 +249,8 @@ linux-firmware
 linux-headers
 linux-lts
 linux-lts-headers
+linux-pf
+linux-pf-headers
 local-php-security-checker
 luanti
 lzip
@@ -338,6 +340,7 @@ plasma-workspace
 pngcheck
 pre2k
 prettyping
+prime-wine-bin
 princeprocessor
 prismlauncher
 procyon
@@ -410,6 +413,8 @@ rustup
 s3scanner
 satty
 screen
+scx-scheds
+scx-tools
 seccomp-tools
 seclists
 secretfinder
@@ -451,6 +456,7 @@ suitesparse
 swaybg
 swaylock
 swayosd
+sweet-ime-bin
 sysstat
 tailscale
 tauon-music-box

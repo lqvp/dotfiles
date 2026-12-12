@@ -5,7 +5,7 @@ ani-cli
 ani-skip-git
 antigravity-bin
 archlinux-themes-sddm
-auto-cpufreq
+aurutils
 bdf-unifont
 bitwarden-bin
 bottles
@@ -30,6 +30,7 @@ flow-network-monitor-bin
 fluffychat
 franz-bin
 gdrive
+geekbench
 gnu-netcat
 google-chrome
 gputest
@@ -48,8 +49,6 @@ ktailctl
 kwin-polonium-git
 ladybird-bin
 leaf-markdown-viewer-bin
-linux-pf
-linux-pf-headers
 lmstudio-bin
 lzfse
 mecab-git
@@ -85,7 +84,6 @@ sdkmanager
 slack
 steghide
 supabase
-sweet-ime-bin
 swift-bin
 termius
 tirith-bin
@@ -111,6 +109,7 @@ wlogout
 woeusb-ng
 xinput_calibrator
 xpipe
+xtool
 zapfast-bin
 zerobrew
 zramswap
